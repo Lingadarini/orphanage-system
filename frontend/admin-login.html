@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Admin Login – Hope TN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{--amber:#E8A045;--teal:#1A6B6B;--teal-light:#2A8F8F;--dark:#1C1C1E;--grey:#5E5E6A;--light-grey:#F2EDE7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 100%);min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .card{background:#fff;border-radius:28px;padding:56px 48px;width:100%;max-width:420px;box-shadow:0 40px 80px rgba(0,0,0,.25)}
+  .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--teal);text-align:center;margin-bottom:6px}
+  .logo span{color:var(--amber)}
+  .sub{text-align:center;color:var(--grey);font-size:.88rem;margin-bottom:36px}
+  .badge{display:flex;align-items:center;gap:6px;background:rgba(26,107,107,.1);color:var(--teal);padding:5px 14px;border-radius:50px;font-size:.78rem;font-weight:600;margin:0 auto 36px;width:fit-content}
+  .fg{margin-bottom:20px}
+  label{display:block;font-size:.83rem;font-weight:600;margin-bottom:7px;color:var(--dark)}
+  input{width:100%;padding:13px 16px;border:2px solid var(--light-grey);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--dark);outline:none;transition:border-color .2s}
+  input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(26,107,107,.1)}
+  .pw-wrap{position:relative}
+  .tog{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--grey)}
+  .err-box{background:rgba(220,50,50,.08);border:1px solid rgba(220,50,50,.2);color:#c03030;padding:12px 16px;border-radius:12px;font-size:.83rem;margin-bottom:18px;display:none;text-align:center}
+  .login-btn{width:100%;padding:15px;border:none;border-radius:14px;background:var(--teal);color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .2s}
+  .login-btn:hover{background:var(--teal-light)}
+  .login-btn:disabled{opacity:.6;cursor:not-allowed}
+  .back{display:block;text-align:center;margin-top:20px;color:var(--grey);font-size:.85rem;text-decoration:none}
+  .back:hover{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">🏠 Hope <span>TN</span></div>
+  <div class="sub">Orphanage Support Network</div>
+  <div class="badge">🔐 Admin Portal</div>
+  <div class="err-box" id="errBox"></div>
+  <div class="fg"><label>Username</label><input type="text" id="username" value="admin"/></div>
+  <div class="fg">
+    <label>Password</label>
+    <div class="pw-wrap">
+      <input type="password" id="password" placeholder="Enter password"/>
+      <button class="tog" type="button" onclick="document.getElementById('password').type=document.getElementById('password').type==='password'?'text':'password'">👁️</button>
+    </div>
+  </div>
+  <button class="login-btn" id="loginBtn" onclick="doLogin()">Login to Dashboard</button>
+  <a class="back" href="index.html">← Back to main site</a>
+</div>
+<script>
+const API='http://localhost:5000/api';
+if(sessionStorage.getItem('ot'))window.location='admin.html';
+document.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+async function doLogin(){
+  const u=document.getElementById('username').value.trim();
+  const p=document.getElementById('password').value;
+  const err=document.getElementById('errBox');
+  const btn=document.getElementById('loginBtn');
+  err.style.display='none';
+  if(!u||!p){err.textContent='Enter username and password';err.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Logging in…';
+  try{
+    const res=await fetch(`${API}/admin/login`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:u,password:p})
+    });
+    const data=await res.json();
+    if(data.success){
+      sessionStorage.setItem('ot',data.token);
+      sessionStorage.setItem('ou',data.username);
+      window.location='admin.html';
+    }else{
+      err.textContent=data.message||'Invalid credentials';
+      err.style.display='block';
+      btn.disabled=false;
+      btn.textContent='Login to Dashboard';
+    }
+  }catch{
+    err.textContent='Cannot connect. Is backend running?';
+    err.style.display='block';
+    btn.disabled=false;
+    btn.textContent='Login to Dashboard';
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hope Tamil Nadu – Orphanage Support System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --amber:#E8A045;--amber-dark:#C07A1A;--teal:#1A6B6B;--teal-light:#2A8F8F;
+    --cream:#FDF6EE;--dark:#1C1C1E;--grey:#5E5E6A;--light-grey:#F2EDE7;--white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+  nav{
+    position:sticky;top:0;z-index:100;background:rgba(253,246,238,.95);
+    backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,160,69,.2);
+    display:flex;align-items:center;justify-content:space-between;padding:14px 48px;
+  }
+  .nav-logo{
+    font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;
+    color:var(--teal);text-decoration:none;display:flex;align-items:center;gap:10px;
+  }
+  .nav-logo span{color:var(--amber)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{font-size:.9rem;font-weight:500;text-decoration:none;color:var(--grey);transition:color .2s}
+  .nav-links a:hover{color:var(--teal)}
+  .nav-admin{
+    background:var(--teal);color:#fff;padding:8px 20px;border-radius:50px;
+    font-size:.85rem;font-weight:600;text-decoration:none;transition:background .2s;
+  }
+  .nav-admin:hover{background:var(--teal-light)}
+  .hero{
+    min-height:90vh;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:80px 24px 60px;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%,rgba(232,160,69,.15),transparent),
+      radial-gradient(ellipse 50% 60% at 10% 80%,rgba(26,107,107,.1),transparent);
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(26,107,107,.1);
+    color:var(--teal);padding:6px 18px;border-radius:50px;font-size:.8rem;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px;
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);
+    font-weight:900;line-height:1.08;margin-bottom:24px;color:var(--dark);max-width:800px;
+  }
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p{
+    font-size:1.15rem;color:var(--grey);max-width:540px;
+    line-height:1.7;margin-bottom:48px;font-weight:300;
+  }
+  .search-pos{position:relative;width:100%;max-width:640px}
+  .search-wrap{
+    background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(28,28,30,.14);
+    padding:10px 10px 10px 24px;display:flex;align-items:center;gap:12px;
+  }
+  .search-wrap input{
+    flex:1;border:none;outline:none;font-size:1rem;
+    font-family:'DM Sans',sans-serif;color:var(--dark);background:transparent;
+  }
+  .search-wrap input::placeholder{color:#b0a898}
+  .search-btn{
+    background:var(--amber);color:#fff;border:none;cursor:pointer;
+    padding:12px 28px;border-radius:14px;font-size:.9rem;font-weight:600;
+    font-family:'DM Sans',sans-serif;transition:background .2s;
+  }
+  .search-btn:hover{background:var(--amber-dark)}
+  .search-results{
+    position:absolute;left:0;right:0;top:100%;margin-top:8px;
+    background:#fff;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.14);
+    max-height:320px;overflow-y:auto;z-index:50;
+  }
+  .sr-item{
+    padding:12px 20px;cursor:pointer;display:flex;align-items:center;
+    gap:12px;font-size:.9rem;font-weight:500;transition:background .15s;
+  }
+  .sr-item:hover{background:var(--light-grey)}
+  .section{padding:80px 48px}
+  .section-title{
+    font-family:'Playfair Display',serif;font-size:2.2rem;
+    font-weight:700;color:var(--dark);margin-bottom:8px;
+  }
+  .section-sub{color:var(--grey);margin-bottom:40px;font-size:.95rem}
+  .district-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;
+  }
+  .district-card{
+    background:#fff;border-radius:16px;padding:18px 16px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    cursor:pointer;text-decoration:none;border:2px solid transparent;
+    transition:all .25s;box-shadow:0 2px 12px rgba(0,0,0,.06);
+  }
+  .district-card:hover{
+    border-color:var(--amber);transform:translateY(-3px);
+    box-shadow:0 8px 28px rgba(232,160,69,.2);
+  }
+  .d-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:rgba(26,107,107,.1);display:flex;align-items:center;
+    justify-content:center;font-size:1.4rem;
+  }
+  .d-name{font-size:.88rem;font-weight:600;color:var(--dark);text-align:center}
+  .d-count{font-size:.75rem;color:var(--grey)}
+  .stats-bar{
+    background:var(--teal);padding:48px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+    border-radius:24px;margin:0 48px 80px;
+  }
+  .stat-item{text-align:center}
+  .stat-number{
+    font-family:'Playfair Display',serif;font-size:2.8rem;
+    font-weight:900;color:var(--amber);display:block;
+  }
+  .stat-label{color:rgba(255,255,255,.8);font-size:.9rem}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:40px}
+  .step{position:relative;text-align:center;padding:0 16px}
+  .step-num{
+    width:52px;height:52px;border-radius:50%;background:var(--amber);color:#fff;
+    font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+  }
+  .step h3{font-size:1rem;font-weight:600;margin-bottom:8px}
+  .step p{font-size:.85rem;color:var(--grey);line-height:1.6}
+  .step:not(:last-child)::after{
+    content:'';position:absolute;top:26px;right:-16px;
+    width:32px;height:2px;background:rgba(232,160,69,.3);
+  }
+  footer{
+    background:var(--dark);color:rgba(255,255,255,.6);
+    text-align:center;padding:32px 48px;font-size:.85rem;
+  }
+  footer strong{color:var(--amber)}
+  @media(max-width:900px){
+    nav{padding:14px 20px}
+    .section{padding:60px 20px}
+    .stats-bar{grid-template-columns:repeat(2,1fr);margin:0 20px 60px}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .step::after{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">🏠 Hope <span>TN</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#districts">Districts</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="volunteer.html">Volunteer</a></li>
+  </ul>
+  <a class="nav-admin" href="admin-login.html">Admin Login</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🤝 Tamil Nadu Orphanage Network</div>
+  <h1>Give Hope to <em>Children</em><br/>Across Tamil Nadu</h1>
+  <p>Connect with orphanages in all 38 districts. Donate food, medical supplies, education resources, or clothes — and change a child's life forever.</p>
+  <div class="search-pos">
+    <div class="search-wrap">
+      <span style="color:var(--amber);font-size:1.3rem">🔍</span>
+      <input type="text" id="districtSearch" placeholder="Search a district (e.g. Chennai, Madurai…)" autocomplete="off"/>
+      <button class="search-btn" onclick="goSearch()">Find Orphanages</button>
+    </div>
+    <div class="search-results" id="searchResults" style="display:none"></div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-number">38</span><span class="stat-label">Districts Covered</span></div>
+  <div class="stat-item"><span class="stat-number">120+</span><span class="stat-label">Orphanages Listed</span></div>
+  <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">Support Categories</span></div>
+  <div class="stat-item"><span class="stat-number">5000+</span><span class="stat-label">Children Supported</span></div>
+</div>
+
+<section class="section" id="districts">
+  <div class="section-title">Browse by District</div>
+  <p class="section-sub">Click any district to see orphanages near you</p>
+  <div class="district-grid" id="districtGrid"></div>
+</section>
+
+<section class="section" id="how-it-works" style="background:#fff">
+  <div class="section-title">How It Works</div>
+  <p class="section-sub">Four simple steps to make a difference</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Choose a District</h3>
+      <p>Search or browse all 38 Tamil Nadu districts to find orphanages near you.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Select an Orphanage</h3>
+      <p>View details, capacity, and needs for each listed orphanage.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Fill Support Form</h3>
+      <p>Choose food, medical, education, or clothes and fill a quick form.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Deliver Your Gift</h3>
+      <p>Choose courier, self-delivery, or they pick up from you if nearby.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with ❤️ for Tamil Nadu's children &nbsp;|&nbsp; <strong>Hope TN</strong> Orphanage Support Network</p>
+</footer>
+
+<script>
+const DISTRICTS=[
+  {name:'Ariyalur',slug:'ariyalur',icon:'🌾'},
+  {name:'Chengalpattu',slug:'chengalpattu',icon:'🏙️'},
+  {name:'Chennai',slug:'chennai',icon:'🌆'},
+  {name:'Coimbatore',slug:'coimbatore',icon:'🏭'},
+  {name:'Cuddalore',slug:'cuddalore',icon:'🌊'},
+  {name:'Dharmapuri',slug:'dharmapuri',icon:'⛰️'},
+  {name:'Dindigul',slug:'dindigul',icon:'🔒'},
+  {name:'Erode',slug:'erode',icon:'🧵'},
+  {name:'Kallakurichi',slug:'kallakurichi',icon:'🌿'},
+  {name:'Kancheepuram',slug:'kancheepuram',icon:'🛕'},
+  {name:'Kanyakumari',slug:'kanyakumari',icon:'🌅'},
+  {name:'Karur',slug:'karur',icon:'🎨'},
+  {name:'Krishnagiri',slug:'krishnagiri',icon:'🍋'},
+  {name:'Madurai',slug:'madurai',icon:'🛕'},
+  {name:'Mayiladuthurai',slug:'mayiladuthurai',icon:'🌺'},
+  {name:'Nagapattinam',slug:'nagapattinam',icon:'⛵'},
+  {name:'Namakkal',slug:'namakkal',icon:'🚌'},
+  {name:'Nilgiris',slug:'nilgiris',icon:'☁️'},
+  {name:'Perambalur',slug:'perambalur',icon:'🌱'},
+  {name:'Pudukkottai',slug:'pudukkottai',icon:'🏛️'},
+  {name:'Ramanathapuram',slug:'ramanathapuram',icon:'🏖️'},
+  {name:'Ranipet',slug:'ranipet',icon:'🔨'},
+  {name:'Salem',slug:'salem',icon:'⚙️'},
+  {name:'Sivaganga',slug:'sivaganga',icon:'💧'},
+  {name:'Tenkasi',slug:'tenkasi',icon:'🌴'},
+  {name:'Thanjavur',slug:'thanjavur',icon:'🎭'},
+  {name:'Theni',slug:'theni',icon:'🍃'},
+  {name:'Thoothukudi',slug:'thoothukudi',icon:'⚓'},
+  {name:'Tiruchirappalli',slug:'tiruchirappalli',icon:'🏯'},
+  {name:'Tirunelveli',slug:'tirunelveli',icon:'🌾'},
+  {name:'Tirupathur',slug:'tirupathur',icon:'🏞️'},
+  {name:'Tiruppur',slug:'tiruppur',icon:'👕'},
+  {name:'Tiruvallur',slug:'tiruvallur',icon:'🏘️'},
+  {name:'Tiruvannamalai',slug:'tiruvannamalai',icon:'🔥'},
+  {name:'Tiruvarur',slug:'tiruvarur',icon:'🌾'},
+  {name:'Vellore',slug:'vellore',icon:'🏰'},
+  {name:'Viluppuram',slug:'viluppuram',icon:'🌻'},
+  {name:'Virudhunagar',slug:'virudhunagar',icon:'💼'}
+];
+
+const grid=document.getElementById('districtGrid');
+DISTRICTS.forEach(d=>{
+  const a=document.createElement('a');
+  a.className='district-card';
+  a.href=`orphanages.html?district=${d.slug}&name=${encodeURIComponent(d.name)}`;
+  a.innerHTML=`<div class="d-icon">${d.icon}</div><div class="d-name">${d.name}</div><div class="d-count">View Orphanages →</div>`;
+  grid.appendChild(a);
+});
+
+const searchInput=document.getElementById('districtSearch');
+const searchResults=document.getElementById('searchResults');
+
+searchInput.addEventListener('input',()=>{
+  const q=searchInput.value.trim().toLowerCase();
+  if(!q){searchResults.style.display='none';return;}
+  const filtered=DISTRICTS.filter(d=>d.name.toLowerCase().includes(q));
+  if(!filtered.length){searchResults.style.display='none';return;}
+  searchResults.innerHTML=filtered.map(d=>
+    `<div class="sr-item" onclick="window.location='orphanages.html?district=${d.slug}&name=${encodeURIComponent(d.name)}'">
+       <span>${d.icon}</span><span>${d.name}</span>
+     </div>`
+  ).join('');
+  searchResults.style.display='block';
+});
+
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.search-pos'))searchResults.style.display='none';
+});
+
+function goSearch(){
+  const q=searchInput.value.trim().toLowerCase();
+  const match=DISTRICTS.find(d=>d.name.toLowerCase()===q||d.slug===q);
+  if(match)window.location=`orphanages.html?district=${match.slug}&name=${encodeURIComponent(match.name)}`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Support Form – Hope TN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{--amber:#E8A045;--amber-dark:#C07A1A;--teal:#1A6B6B;--teal-light:#2A8F8F;--cream:#FDF6EE;--dark:#1C1C1E;--grey:#5E5E6A;--light-grey:#F2EDE7;--cat:#E8A045}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+  nav{position:sticky;top:0;z-index:100;background:rgba(253,246,238,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,160,69,.2);display:flex;align-items:center;justify-content:space-between;padding:14px 48px}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--teal);text-decoration:none}
+  .nav-logo span{color:var(--amber)}
+  .back-btn{color:var(--grey);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+  .back-btn:hover{color:var(--teal)}
+  .layout{min-height:calc(100vh - 65px);display:grid;grid-template-columns:1fr 480px}
+  .left{background:linear-gradient(160deg,var(--teal) 0%,var(--teal-light) 100%);padding:60px 48px;display:flex;flex-direction:column;justify-content:center}
+  .cat-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.15);color:#fff;padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:32px;width:fit-content}
+  .left h1{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:#fff;line-height:1.15;margin-bottom:20px}
+  .left h1 em{font-style:normal;color:var(--amber)}
+  .left p{color:rgba(255,255,255,.75);font-size:1rem;line-height:1.7;margin-bottom:36px}
+  .info-card{background:rgba(255,255,255,.1);border-radius:16px;padding:24px;border:1px solid rgba(255,255,255,.15)}
+  .info-card h3{color:#fff;font-size:.9rem;margin-bottom:12px;font-weight:600}
+  .info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:.85rem}
+  .info-row:last-child{border:none}
+  .info-row strong{color:#fff}
+  .right{background:#fff;padding:48px 40px;overflow-y:auto}
+  .form-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:6px}
+  .form-sub{color:var(--grey);font-size:.88rem;margin-bottom:28px}
+  .fg{margin-bottom:20px}
+  label{display:block;font-size:.83rem;font-weight:600;margin-bottom:7px;color:var(--dark)}
+  label span{color:#e33}
+  input,select,textarea{width:100%;padding:12px 16px;border:2px solid var(--light-grey);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--dark);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--cat);box-shadow:0 0 0 4px rgba(232,160,69,.1)}
+  textarea{resize:vertical;min-height:90px}
+  .del-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .del-opt input{display:none}
+  .del-opt label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:2px solid var(--light-grey);border-radius:14px;cursor:pointer;text-align:center;font-size:.8rem;font-weight:500;color:var(--grey);transition:all .2s}
+  .del-opt label .di{font-size:1.5rem}
+  .del-opt input:checked + label{border-color:var(--cat);background:rgba(232,160,69,.08);color:var(--dark)}
+  .submit-btn{width:100%;padding:15px;border:none;border-radius:14px;background:var(--cat);color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .2s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,160,69,.35)}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .err{color:#e33;font-size:.78rem;margin-top:4px;display:none}
+  input.err-in,select.err-in,textarea.err-in{border-color:#e33}
+  .success{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;min-height:400px}
+  .success .si{font-size:5rem;margin-bottom:24px}
+  .success h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:12px}
+  .success p{color:var(--grey);line-height:1.7;margin-bottom:32px;max-width:340px}
+  .success-btns{display:flex;gap:12px}
+  .btn-o{padding:12px 24px;border:2px solid var(--teal);color:var(--teal);border-radius:12px;text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}
+  .btn-o:hover{background:var(--teal);color:#fff}
+  .btn-f{padding:12px 24px;background:var(--amber);color:#fff;border-radius:12px;border:none;cursor:pointer;font-weight:600;font-size:.9rem;font-family:'DM Sans',sans-serif}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}.left{padding:40px 24px;justify-content:flex-start}.right{padding:32px 24px}nav{padding:14px 20px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">🏠 Hope <span>TN</span></a>
+  <a class="back-btn" id="backLink" href="#">← Back</a>
+</nav>
+<div class="layout">
+  <div class="left">
+    <div class="cat-badge" id="catBadge">🍽️ Food Donation</div>
+    <h1>Support <em id="leftTitle">Children</em><br/>in Need</h1>
+    <p id="leftDesc">Your donation makes a direct impact on children's lives.</p>
+    <div class="info-card">
+      <h3>📋 Donation Details</h3>
+      <div class="info-row"><span>Orphanage</span><strong id="infoName">–</strong></div>
+      <div class="info-row"><span>District</span><strong id="infoDistrict">–</strong></div>
+      <div class="info-row"><span>Category</span><strong id="infoCategory">–</strong></div>
+    </div>
+  </div>
+  <div class="right">
+    <div id="formSection">
+      <div class="form-title" id="formTitle">Donation Form</div>
+      <div class="form-sub">Fields marked * are required</div>
+      <form id="donationForm" novalidate>
+        <div class="fg"><label>Full Name <span>*</span></label><input type="text" id="donor_name" placeholder="Your full name"/><div class="err" id="e_name">Name is required</div></div>
+        <div class="fg"><label>Email <span>*</span></label><input type="email" id="donor_email" placeholder="email@example.com"/><div class="err" id="e_email">Valid email required</div></div>
+        <div class="fg"><label>Phone Number <span>*</span></label><input type="tel" id="donor_phone" placeholder="+91 98765 43210"/><div class="err" id="e_phone">Valid phone required</div></div>
+        <div class="fg"><label>Your Address</label><textarea id="donor_address" rows="2" placeholder="Your full address (for pickup)"></textarea></div>
+        <div class="fg"><label>Donation Type <span>*</span></label><select id="donation_type"><option value="">– Select –</option></select><div class="err" id="e_dtype">Select a type</div></div>
+        <div class="fg"><label>Quantity <span>*</span></label><input type="text" id="quantity" placeholder="e.g. 10 kg, 50 books…"/><div class="err" id="e_qty">Quantity required</div></div>
+        <div class="fg"><label>Message</label><textarea id="message" placeholder="Any special instructions…"></textarea></div>
+        <div class="fg">
+          <label>Delivery Method <span>*</span></label>
+          <div class="del-opts">
+            <div class="del-opt"><input type="radio" name="del" id="d_courier" value="courier" checked/><label for="d_courier"><span class="di">📦</span>Courier</label></div>
+            <div class="del-opt"><input type="radio" name="del" id="d_self" value="self_delivery"/><label for="d_self"><span class="di">🚗</span>I'll Deliver</label></div>
+            <div class="del-opt"><input type="radio" name="del" id="d_pick" value="pickup"/><label for="d_pick"><span class="di">🏠</span>They Pick Up</label></div>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn"><span>🙏</span>Submit Donation Request</button>
+      </form>
+    </div>
+    <div class="success" id="successScreen">
+      <div class="si">🎉</div>
+      <h2>Thank You!</h2>
+      <p>Your donation request has been submitted. The orphanage will coordinate delivery with you.</p>
+      <div class="success-btns">
+        <a class="btn-o" href="index.html">Back to Home</a>
+        <button class="btn-f" onclick="resetForm()">Donate Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const API='http://localhost:5000/api';
+const P=new URLSearchParams(location.search);
+const oid=P.get('orphanage_id')||'';
+const oname=decodeURIComponent(P.get('orphanage_name')||'Orphanage');
+const cat=P.get('category')||'food';
+const dist=decodeURIComponent(P.get('district')||'');
+document.getElementById('backLink').href=`orphanages.html?district=${P.get('district')||''}&name=${encodeURIComponent(dist)}`;
+const CATS={
+  food:{icon:'🍽️',label:'Food Donation',color:'#E8A045',title:'Nourishing Children',desc:'Your food donation feeds hungry children every day.',formTitle:'Food Donation Form',types:['Fresh Meals','Groceries & Supplies','Kitchen Equipment','Monthly Food Sponsorship']},
+  medical:{icon:'💊',label:'Medical Support',color:'#E33030',title:'Healing Young Lives',desc:'Medical support ensures children get proper checkups and medicines.',formTitle:'Medical Support Form',types:['Medical Checkups','Medicines & Supplies']},
+  education:{icon:'📚',label:'Education Support',color:'#1A6B6B',title:'Educating Bright Minds',desc:'Education opens doors for children. Books and technology help them build a better future.',formTitle:'Education Support Form',types:['Books & Learning Material','Computers & Technology','Tutoring Services']},
+  clothes:{icon:'👕',label:'Clothes Donation',color:'#7850C8',title:'Dressing with Dignity',desc:'Every child deserves clean clothes and personal care.',formTitle:'Clothes Donation Form',types:['Clothes','Shoes & Footwear','Personal Care Items']}
+};
+const cfg=CATS[cat]||CATS.food;
+document.querySelector(':root').style.setProperty('--cat',cfg.color);
+document.getElementById('catBadge').textContent=cfg.icon+' '+cfg.label;
+document.getElementById('leftTitle').textContent=oname;
+document.getElementById('leftDesc').textContent=cfg.desc;
+document.getElementById('formTitle').textContent=cfg.formTitle;
+document.getElementById('infoName').textContent=oname;
+document.getElementById('infoDistrict').textContent=dist;
+document.getElementById('infoCategory').textContent=cfg.label;
+const sel=document.getElementById('donation_type');
+cfg.types.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o);});
+function se(id,show){document.getElementById(id).style.display=show?'block':'none';}
+function me(id,err){const el=document.getElementById(id);err?el.classList.add('err-in'):el.classList.remove('err-in');}
+document.getElementById('donationForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  let ok=true;
+  const n=document.getElementById('donor_name').value.trim();
+  const em=document.getElementById('donor_email').value.trim();
+  const ph=document.getElementById('donor_phone').value.trim();
+  const dt=document.getElementById('donation_type').value;
+  const qt=document.getElementById('quantity').value.trim();
+  const ad=document.getElementById('donor_address').value.trim();
+  const mg=document.getElementById('message').value.trim();
+  const dv=document.querySelector('input[name="del"]:checked').value;
+  if(!n){se('e_name',1);me('donor_name',1);ok=false;}else{se('e_name',0);me('donor_name',0);}
+  if(!em||!/\S+@\S+\.\S+/.test(em)){se('e_email',1);me('donor_email',1);ok=false;}else{se('e_email',0);me('donor_email',0);}
+  if(!ph||ph.length<10){se('e_phone',1);me('donor_phone',1);ok=false;}else{se('e_phone',0);me('donor_phone',0);}
+  if(!dt){se('e_dtype',1);me('donation_type',1);ok=false;}else{se('e_dtype',0);me('donation_type',0);}
+  if(!qt){se('e_qty',1);me('quantity',1);ok=false;}else{se('e_qty',0);me('quantity',0);}
+  if(!ok)return;
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;btn.innerHTML='<span>⏳</span>Submitting…';
+  try{
+    const res=await fetch(`${API}/donations`,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({orphanage_id:parseInt(oid),donor_name:n,donor_email:em,donor_phone:ph,donor_address:ad||null,category:cat,donation_type:dt,quantity:qt,message:mg||null,delivery_method:dv})});
+    const data=await res.json();
+    if(data.success){
+      document.getElementById('formSection').style.display='none';
+      document.getElementById('successScreen').style.display='flex';
+    }else{
+      btn.disabled=false;btn.innerHTML='<span>🙏</span>Submit Donation Request';
+      alert(data.message||'Error');
+    }
+  }catch{
+    btn.disabled=false;btn.innerHTML='<span>🙏</span>Submit Donation Request';
+    alert('Network error. Is the backend running?');
+  }
+});
+function resetForm(){
+  document.getElementById('successScreen').style.display='none';
+  document.getElementById('formSection').style.display='block';
+  document.getElementById('donationForm').reset();
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=false;btn.innerHTML='<span>🙏</span>Submit Donation Request';
+}
+</script>
+</body>
+</html>

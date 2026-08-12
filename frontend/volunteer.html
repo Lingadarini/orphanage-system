@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Volunteer – Hope TN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{--amber:#E8A045;--teal:#1A6B6B;--teal-light:#2A8F8F;--cream:#FDF6EE;--dark:#1C1C1E;--grey:#5E5E6A;--light-grey:#F2EDE7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+  nav{position:sticky;top:0;z-index:100;background:rgba(253,246,238,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,160,69,.2);display:flex;align-items:center;justify-content:space-between;padding:14px 48px}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--teal);text-decoration:none}
+  .nav-logo span{color:var(--amber)}
+  .back-btn{color:var(--grey);text-decoration:none;font-size:.9rem;font-weight:500}
+  .back-btn:hover{color:var(--teal)}
+  .hero{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 100%);padding:60px 48px;color:#fff;text-align:center}
+  .hero h1{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;margin-bottom:12px}
+  .hero p{opacity:.85;font-size:1rem;max-width:500px;margin:0 auto}
+  .form-section{max-width:640px;margin:48px auto;padding:0 24px}
+  .form-card{background:#fff;border-radius:24px;padding:40px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+  .form-card h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:6px;color:var(--dark)}
+  .form-sub{color:var(--grey);font-size:.88rem;margin-bottom:28px}
+  .fg{margin-bottom:18px}
+  label{display:block;font-size:.83rem;font-weight:600;margin-bottom:7px;color:var(--dark)}
+  label span{color:#e33}
+  input,select,textarea{width:100%;padding:12px 16px;border:2px solid var(--light-grey);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--dark);background:#fff;outline:none;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(26,107,107,.1)}
+  textarea{resize:vertical;min-height:90px}
+  .days-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .day-opt input{display:none}
+  .day-opt label{display:block;text-align:center;padding:10px 6px;border:2px solid var(--light-grey);border-radius:10px;cursor:pointer;font-size:.8rem;font-weight:500;color:var(--grey);transition:all .2s}
+  .day-opt input:checked + label{border-color:var(--teal);background:rgba(26,107,107,.08);color:var(--teal);font-weight:600}
+  .submit-btn{width:100%;padding:15px;border:none;border-radius:14px;background:var(--teal);color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .2s;margin-top:8px}
+  .submit-btn:hover{background:var(--teal-light);transform:translateY(-2px)}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .success{display:none;text-align:center;padding:40px}
+  .success .si{font-size:4rem;margin-bottom:16px}
+  .success h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:10px}
+  .success p{color:var(--grey);margin-bottom:24px}
+  .back-home{display:inline-block;padding:12px 28px;background:var(--amber);color:#fff;border-radius:12px;text-decoration:none;font-weight:600}
+  @media(max-width:768px){nav{padding:14px 20px}.hero{padding:40px 20px}.days-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">🏠 Hope <span>TN</span></a>
+  <a class="back-btn" href="index.html">← Back to Home</a>
+</nav>
+<div class="hero">
+  <h1>Become a Volunteer 🤝</h1>
+  <p>Give your time and skills to help orphaned children across Tamil Nadu. Every hour you give changes a life.</p>
+</div>
+<div class="form-section">
+  <div class="form-card">
+    <div id="formSection">
+      <h2>Volunteer Registration</h2>
+      <div class="form-sub">Fill the form below and we will contact you soon</div>
+      <form id="volForm" novalidate>
+        <div class="fg"><label>Full Name <span>*</span></label><input type="text" id="vname" placeholder="Your full name"/></div>
+        <div class="fg"><label>Email <span>*</span></label><input type="email" id="vemail" placeholder="email@example.com"/></div>
+        <div class="fg"><label>Phone Number <span>*</span></label><input type="tel" id="vphone" placeholder="+91 98765 43210"/></div>
+        <div class="fg"><label>Age</label><input type="number" id="vage" placeholder="Your age" min="16" max="80"/></div>
+        <div class="fg"><label>City / District <span>*</span></label><input type="text" id="vcity" placeholder="Your city or district"/></div>
+        <div class="fg">
+          <label>Skills / Services you can offer <span>*</span></label>
+          <select id="vskill">
+            <option value="">– Select –</option>
+            <option>Teaching / Tutoring</option>
+            <option>Medical / Healthcare</option>
+            <option>Cooking / Food Service</option>
+            <option>Counselling / Emotional Support</option>
+            <option>Sports / Physical Activities</option>
+            <option>Arts & Crafts</option>
+            <option>Computer / Technology</option>
+            <option>General Assistance</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Available Days</label>
+          <div class="days-grid">
+            <div class="day-opt"><input type="checkbox" id="dmon" value="Monday"/><label for="dmon">Mon</label></div>
+            <div class="day-opt"><input type="checkbox" id="dtue" value="Tuesday"/><label for="dtue">Tue</label></div>
+            <div class="day-opt"><input type="checkbox" id="dwed" value="Wednesday"/><label for="dwed">Wed</label></div>
+            <div class="day-opt"><input type="checkbox" id="dthu" value="Thursday"/><label for="dthu">Thu</label></div>
+            <div class="day-opt"><input type="checkbox" id="dfri" value="Friday"/><label for="dfri">Fri</label></div>
+            <div class="day-opt"><input type="checkbox" id="dsat" value="Saturday"/><label for="dsat">Sat</label></div>
+            <div class="day-opt"><input type="checkbox" id="dsun" value="Sunday"/><label for="dsun">Sun</label></div>
+          </div>
+        </div>
+        <div class="fg"><label>Message / Why do you want to volunteer?</label><textarea id="vmsg" placeholder="Tell us about yourself…"></textarea></div>
+        <button type="submit" class="submit-btn" id="vBtn">🤝 Register as Volunteer</button>
+      </form>
+    </div>
+    <div class="success" id="successScreen">
+      <div class="si">🎉</div>
+      <h2>Thank You for Volunteering!</h2>
+      <p>We have received your registration. Our team will contact you within 2-3 days.</p>
+      <a class="back-home" href="index.html">Back to Home</a>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('volForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name=document.getElementById('vname').value.trim();
+  const email=document.getElementById('vemail').value.trim();
+  const phone=document.getElementById('vphone').value.trim();
+  const city=document.getElementById('vcity').value.trim();
+  const skill=document.getElementById('vskill').value;
+  if(!name||!email||!phone||!city||!skill){
+    alert('Please fill all required fields!');return;
+  }
+  const btn=document.getElementById('vBtn');
+  btn.disabled=true;btn.textContent='Submitting…';
+  setTimeout(()=>{
+    document.getElementById('formSection').style.display='none';
+    document.getElementById('successScreen').style.display='block';
+  },1000);
+});
+</script>
+</body>
+</html>

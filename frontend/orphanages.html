@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Orphanages – Hope TN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{--amber:#E8A045;--teal:#1A6B6B;--teal-light:#2A8F8F;--cream:#FDF6EE;--dark:#1C1C1E;--grey:#5E5E6A;--light-grey:#F2EDE7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+  nav{position:sticky;top:0;z-index:100;background:rgba(253,246,238,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,160,69,.2);display:flex;align-items:center;justify-content:space-between;padding:14px 48px}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--teal);text-decoration:none}
+  .nav-logo span{color:var(--amber)}
+  .back-btn{display:flex;align-items:center;gap:8px;color:var(--grey);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+  .back-btn:hover{color:var(--teal)}
+  .header-band{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 100%);padding:60px 48px 48px;color:#fff}
+  .header-band h1{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;margin-bottom:8px}
+  .header-band p{opacity:.8;font-size:1rem}
+  .main{padding:48px}
+  .orphanage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+  .orph-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.07);transition:transform .25s,box-shadow .25s}
+  .orph-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+  .orph-img{height:140px;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 100%);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+  .orph-body{padding:24px}
+  .orph-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:6px}
+  .orph-address{font-size:.83rem;color:var(--grey);margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:color .2s}
+  .orph-address:hover{color:var(--teal)}
+  .orph-stats{display:flex;gap:16px;margin:14px 0;padding:12px 16px;background:var(--light-grey);border-radius:12px}
+  .orph-stat{text-align:center;flex:1}
+  .orph-stat strong{font-size:1.1rem;font-weight:700;color:var(--teal);display:block}
+  .orph-stat span{font-size:.73rem;color:var(--grey)}
+  .orph-about{font-size:.84rem;color:var(--grey);line-height:1.6;margin-bottom:12px}
+  .quick-btns{display:flex;gap:8px;margin-bottom:12px}
+  .whatsapp-btn{flex:1;padding:8px;border:none;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;background:#25D366;color:#fff;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px}
+  .whatsapp-btn:hover{background:#128C7E}
+  .maps-btn{flex:1;padding:8px;border:none;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;background:#4285F4;color:#fff;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px}
+  .maps-btn:hover{background:#2563EB}
+  .support-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .support-btn{padding:10px 8px;border:none;border-radius:12px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+  .btn-food{background:rgba(232,160,69,.15);color:#C07A1A}.btn-food:hover{background:#E8A045;color:#fff}
+  .btn-medical{background:rgba(220,50,50,.1);color:#C03030}.btn-medical:hover{background:#E33030;color:#fff}
+  .btn-education{background:rgba(26,107,107,.1);color:var(--teal)}.btn-education:hover{background:var(--teal);color:#fff}
+  .btn-clothes{background:rgba(120,80,200,.1);color:#7850c8}.btn-clothes:hover{background:#7850c8;color:#fff}
+  .empty-state{grid-column:1/-1;text-align:center;padding:80px 24px}
+  .empty-state .es-icon{font-size:4rem;margin-bottom:16px}
+  .empty-state p{color:var(--grey);font-size:1.1rem}
+  @media(max-width:768px){nav{padding:14px 20px}.header-band{padding:40px 20px}.main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">🏠 Hope <span>TN</span></a>
+  <a class="back-btn" href="index.html">← Back to Districts</a>
+</nav>
+<div class="header-band">
+  <h1 id="pageTitle">Loading…</h1>
+  <p id="pageSubtitle">Finding orphanages in this district</p>
+</div>
+<div class="main">
+  <div class="orphanage-grid" id="orphanageGrid">
+    <div class="empty-state"><div class="es-icon">⏳</div><p>Loading orphanages…</p></div>
+  </div>
+</div>
+<script>
+const API='http://localhost:5000/api';
+const params=new URLSearchParams(location.search);
+const slug=params.get('district')||'';
+const name=params.get('name')||slug;
+document.getElementById('pageTitle').textContent=name+' – Orphanages';
+
+async function load(){
+  const grid=document.getElementById('orphanageGrid');
+  try{
+    const res=await fetch(`${API}/orphanages?district=${slug}`);
+    const data=await res.json();
+    const list=data.data||[];
+    document.getElementById('pageSubtitle').textContent=`${list.length} orphanage${list.length!==1?'s':''} found in ${name}`;
+    if(!list.length){
+      grid.innerHTML=`<div class="empty-state"><div class="es-icon">🏡</div><p>No orphanages listed yet for ${name}.</p></div>`;
+      return;
+    }
+    grid.innerHTML=list.map(o=>`
+      <div class="orph-card">
+        <div class="orph-img">🏠</div>
+        <div class="orph-body">
+          <div class="orph-name">${o.name}</div>
+          <div class="orph-address" onclick="openMaps('${o.address.replace(/'/g,"\\'")}')">
+            📍 ${o.address} <span style="color:var(--teal);font-size:.75rem">(View Map)</span>
+          </div>
+          <div class="orph-stats">
+            <div class="orph-stat"><strong>${o.current_kids}</strong><span>Kids</span></div>
+            <div class="orph-stat"><strong>${o.capacity}</strong><span>Capacity</span></div>
+            <div class="orph-stat"><strong>${o.phone||'N/A'}</strong><span>Phone</span></div>
+          </div>
+          <div class="orph-about">${o.about||'Providing care for orphaned children.'}</div>
+          <div class="quick-btns">
+            <button class="whatsapp-btn" onclick="shareWhatsApp('${o.name.replace(/'/g,"\\'")}','${o.address.replace(/'/g,"\\'")}','${o.phone||''}')">
+              📱 WhatsApp Share
+            </button>
+            <button class="maps-btn" onclick="openMaps('${o.address.replace(/'/g,"\\'")}')">
+              🗺️ Google Maps
+            </button>
+          </div>
+          <div class="support-btns">
+            <button class="support-btn btn-food" onclick="go(${o.id},'${encodeURIComponent(o.name)}','food')">🍽️ Food Donation</button>
+            <button class="support-btn btn-medical" onclick="go(${o.id},'${encodeURIComponent(o.name)}','medical')">💊 Medical</button>
+            <button class="support-btn btn-education" onclick="go(${o.id},'${encodeURIComponent(o.name)}','education')">📚 Education</button>
+            <button class="support-btn btn-clothes" onclick="go(${o.id},'${encodeURIComponent(o.name)}','clothes')">👕 Clothes</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }catch{
+    grid.innerHTML=`<div class="empty-state"><div class="es-icon">⚠️</div><p>Could not load. Ensure backend is running.</p></div>`;
+  }
+}
+
+function openMaps(address){
+  const url=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  window.open(url,'_blank');
+}
+
+function shareWhatsApp(name,address,phone){
+  const msg=`🏠 *Hope TN – Orphanage Support*\n\n*${name}*\n📍 ${address}\n📞 ${phone}\n\nSupport this orphanage at:\n${window.location.href}`;
+  const url=`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+function go(id,oname,cat){
+  window.location=`donate.html?orphanage_id=${id}&orphanage_name=${oname}&category=${cat}&district=${encodeURIComponent(name)}`;
+}
+
+load();
+</script>
+</body>
+</html>
